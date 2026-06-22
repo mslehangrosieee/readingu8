@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Đọc Hiểu Tiếng Anh - Ms Lê Hằng English</title>
+    <!-- Nhúng Google Fonts 'Quicksand' thân thiện cho trẻ nhỏ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME DYNAMIC ANIMATION --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #8854C0, #00C9A7, #FDCB6E);
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-color: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Hình nền động kết hợp Gradient dịch chuyển mượt mà và Pattern SVG chứa các Emoji vui nhộn */
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ctext x='15' y='40' font-size='22'%3E🧩%3C/text%3E%3Ctext x='70' y='35' font-size='24'%3E🌟%3C/text%3E%3Ctext x='20' y='90' font-size='22'%3E📚%3C/text%3E%3Ctext x='80' y='95' font-size='25'%3E🎨%3C/text%3E%3C/svg%3E"),
+                linear-gradient(45deg, #8854C0, #00C9A7, #FDCB6E, #8854C0);
+            background-size: 120px 120px, 400% 400%;
+            background-blend-mode: overlay;
+            animation: gradientMove 16s ease infinite;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%, 0% 50%; }
+            50% { background-position: 0% 0%, 100% 50%; }
+            100% { background-position: 0% 0%, 0% 50%; }
+        }
+
+        /* --- TOP HEADER CONTROL BAR --- */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            border-bottom: 4px solid rgba(0,0,0,0.05);
+        }
+
+        .teacher-brand h3 {
+            font-size: 1rem;
+            color: #8854C0;
+            font-weight: bold;
+        }
+        .teacher-brand h1 {
+            font-size: 1.3rem;
+            color: #2D3436;
+        }
+
+        .timer-zone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-timer {
+            background: #FDCB6E;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #E1A82A;
+            transition: all 0.1s;
+        }
+        .btn-timer:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #E1A82A;
+        }
+
+        .clock-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: #2D3436;
+            color: #FFF;
+            padding: 4px 12px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* --- SPLIT SCREEN LAYOUT --- */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            padding: 15px;
+            gap: 15px;
+        }
+
+        .panel-left, .panel-right {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* Tinh chỉnh thanh cuộn đẹp mắt */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(136, 84, 192, 0.4);
+            border-radius: 10px;
+        }
+
+        /* --- READING PASSAGE STYLES (LEFT) --- */
+        .passage-section {
+            background: #FFF;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border-left: 6px solid #8854C0;
+        }
+        .passage-title {
+            color: #8854C0;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .passage-text {
+            line-height: 1.6;
+            font-size: 1.05rem;
+            text-align: justify;
+            white-space: pre-line;
+        }
+        
+        .btn-translate {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 0 #00A88B;
+            font-size: 0.9rem;
+            transition: all 0.1s;
+        }
+        .btn-translate:active {
+            transform: translateY(3px);
+            box-shadow: 0 0px 0 #00A88B;
+        }
+        .translation-box {
+            display: none;
+            background: #F3FBF9;
+            border: 2px dashed #00C9A7;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 0.98rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* --- GLOSSARY TABLE --- */
+        .glossary-title {
+            margin-top: 15px;
+            color: #E1A82A;
+            font-size: 1rem;
+        }
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        .glossary-table th, .glossary-table td {
+            border: 1px solid #E0E0E0;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        .glossary-table th {
+            background-color: #FFF9E6;
+            color: #D69E2E;
+        }
+
+        /* --- EXERCISES STYLES (RIGHT) --- */
+        .exercise-header {
+            background: #8854C0;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 0 #6C3FB8;
+        }
+
+        .question-card {
+            background: #FFF;
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            border: 2px solid #E0E0E0;
+            position: relative;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: #2D3436;
+        }
+
+        /* Tải ảnh tượng trưng từ SVG trong câu hỏi biển báo */
+        .sign-placeholder {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 10px;
+            background: #FFF9E6;
+            border: 3px dashed #FDCB6E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Dạng toán điền dấu ba chấm tương tác */
+        .interactive-ellipsis {
+            display: inline-block;
+            background: #E0DBEC;
+            color: #8854C0;
+            padding: 2px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            border-bottom: 3px solid #B4ACD4;
+            margin: 0 4px;
+            transition: all 0.2s;
+        }
+        .interactive-ellipsis:hover {
+            background: #D1C9E3;
+        }
+
+        /* Option Buttons Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .option-btn {
+            background: #FFF;
+            border: 2px solid #E0E0E0;
+            padding: 12px 15px;
+            border-radius: 15px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 0 #E0E0E0;
+            transition: transform 0.1s, background-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .option-btn:hover {
+            transform: scale(1.01);
+            background-color: #FAFAFA;
+        }
+
+        /* Trạng thái đáp án */
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            border-color: #00B359 !important;
+            box-shadow: 0 4px 0 #00B359 !important;
+            color: white !important;
+            font-weight: bold;
+        }
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: #E03E4D !important;
+            box-shadow: 0 4px 0 #E03E4D !important;
+            color: white !important;
+            animation: shake 0.4s ease;
+        }
+
+        /* Giải thích đáp án chi tiết */
+        .explanation-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #F4F9FF;
+            border-left: 4px solid #2B6CB0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* --- FOOTER ACTION BAR --- */
+        .bottom-actions {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            justify-content: center;
+            border-top: 4px solid rgba(0,0,0,0.05);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #8854C0, #6C3FB8);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 12px 50px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #4A2885;
+            transition: all 0.1s;
+        }
+        .btn-submit:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #4A2885;
+        }
+
+        /* --- MODAL DIALOG KẾT QUẢ TỔNG KẾT --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-score {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #8854C0;
+            margin: 15px 0;
+        }
+        .modal-comment {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 20px;
+        }
+        .btn-close-modal {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00A88B;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- CONFETTI EFFECT CANVAS --- */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- TOP CONTROL BAR -->
+    <header>
+        <div class="teacher-brand">
+            <h3>⭐ Giáo viên tạo: Ms Lê Hằng English</h3>
+            <h1>INTERACTIVE READING & NOTICES TEST</h1>
+        </div>
+        <div class="timer-zone">
+            <button class="btn-timer" id="timer-control-btn" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
+            <div class="clock-display" id="clock">10:00</div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY SPLIT SCREEN -->
+    <div class="main-container">
+        
+        <!-- BÊN TRÁI: READING PASSAGE & GLOSSARY -->
+        <div class="panel-left">
+            <h2 style="color:#8854C0; margin-bottom:15px; border-bottom: 3px solid #8854C0; padding-bottom:5px;">📖 TÀI LIỆU ĐỌC & BIỂN BÁO</h2>
+            
+            <!-- Phần dành cho Exercise 15 -->
+            <div class="passage-section">
+                <div class="passage-title">📌 Bộ câu hỏi Biển báo & Thông báo (Ex 15)</div>
+                <div class="passage-text">Các nội dung tương ứng với các bức tranh/biển báo chỉ dẫn trực quan ngoài thực tế đời sống. Hãy bấm xem dịch nghĩa từng câu cụ thể ở bảng bên phải để đối chiếu thông tin chính xác.</div>
+            </div>
+
+            <!-- Bài đọc Ex 16.1 -->
+            <div class="passage-section">
+                <div class="passage-title">❶ Let's Build a Model! (Ex 16.1)</div>
+                <div class="passage-text">Do you like _____ things with your hands? Join our Model-Making Workshop! You will learn to make simple models like cars, houses, or robots using paper, plastic, and glue. It’s easy and fun! You don’t need _______ experience. We will help you step by step. Bring your ideas and ______. Make new friends and build something amazing together. _______ the end, you can take your model home and show it to your family.
+                📅 Every Saturday | 🕒 2 PM – 4 PM | 📍 City Youth Center
+                Come and create something cool!</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Hãy cùng làm mô hình nào! Bạn có thích tự tay làm đồ vật không? Hãy tham gia Workshop Làm Mô Hình của chúng tôi! Bạn sẽ học cách làm các mô hình đơn giản như ô tô, ngôi nhà hoặc rô-bốt bằng giấy, nhựa và keo dán. Nó thật dễ dàng và vui vẻ! Bạn không cần bất kỳ kinh nghiệm nào. Chúng tôi sẽ hướng dẫn bạn từng bước một. Hãy mang theo ý tưởng và sự sáng tạo của bạn. Kết thêm bạn mới và cùng nhau tạo nên những điều tuyệt vời. Vào lúc cuối, bạn có thể mang mô hình của mình về nhà và khoe với gia đình. Thứ Bảy hàng tuần, 2 giờ chiều – 4 giờ chiều tại Trung tâm Toàn diện Giới trẻ Thành phố. Hãy đến và tạo ra thứ gì đó thật ngầu nhé!</div>
+                
+                <h4 class="glossary-title">🔑 Từ Vựng Hay (Ex 16.1)</h4>
+                <table class="glossary-table">
+                    <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+                    <tr><td>Workshop</td><td>n</td><td>Hội thảo, buổi thực hành</td></tr>
+                    <tr><td>Experience</td><td>n</td><td>Kinh nghiệm</td></tr>
+                    <tr><td>Creativity</td><td>n</td><td>Sự sáng tạo</td></tr>
+                    <tr><td>Amazing</td><td>adj</td><td>Đáng kinh ngạc, tuyệt vời</td></tr>
+                </table>
+            </div>
+
+            <!-- Bài đọc Ex 16.2 -->
+            <div class="passage-section">
+                <div class="passage-title">❷ Let's Talk About Leisure Time! (Ex 16.2)</div>
+                <div class="passage-text">Do you like watching movies, playing sports, or reading books? Everyone needs time to relax and enjoy life. Leisure time is important ______ it helps us rest and feel happy. After work or school, you can go _______ a walk, listen to music, or meet friends. These activities help your body and mind stay _____. You don’t need much money—just a little free time and a fun idea. What do you like to do in your free time? Share your ______ with us and let’s enjoy our leisure time together!</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Hãy cùng trò chuyện về thời gian rảnh rỗi nào! Bạn có thích xem phim, chơi thể thao hay đọc sách không? Mọi người đều cần thời gian để thư giãn và tận hưởng cuộc sống. Thời gian rảnh rỗi rất quan trọng bởi vì nó giúp chúng ta nghỉ ngơi và cảm thấy hạnh phúc. Sau giờ làm việc hoặc giờ học, bạn có thể đi dạo, nghe nhạc hoặc gặp gỡ bạn bè. Những hoạt động này giúp cơ thể và tâm trí của bạn luôn khỏe mạnh. Bạn không cần nhiều tiền—chỉ cần một chút thời gian rảnh và một ý tưởng vui vẻ. Bạn thích làm gì vào thời gian tự do? Hãy chia sẻ sở thích của bạn với chúng tôi và cùng nhau tận hưởng thời gian thư giãn này nhé!</div>
+            </div>
+
+            <!-- Bài đọc Ex 17.1 -->
+            <div class="passage-section">
+                <div class="passage-title">❶ Reading books benefit (Ex 17.1)</div>
+                <div class="passage-text">Reading books is one of the _______ hobbies that I know. I like _______ books because it brings me many benefits. Books provide me _______ so much information and facts. Reading books is also a way for me _______ in my free time. I can learn a lot of good things from books. Moreover, I can improve my knowledge and skills _______ I haven't known before. In addition, I learn how to live and behave _______ with others. In conclusion, reading books is a habit that everyone should have.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Đọc sách là một trong những sở thích tốt nhất mà tôi biết. Tôi thích đọc sách vì nó mang lại cho tôi nhiều lợi ích. Sách cung cấp cho tôi rất nhiều thông tin và sự thật. Đọc sách cũng là một cách để tôi thư giãn trong thời gian rảnh rỗi. Tôi có thể học được nhiều điều tốt đẹp từ sách. Hơn nữa, tôi có thể cải thiện kiến thức và kỹ năng mà tôi chưa từng biết trước đây. Thêm vào đó, tôi học được cách sống và cư xử tốt với những người khác. Tóm lại, đọc sách là một thói quen mà ai cũng nên có.</div>
+            </div>
+
+            <!-- Bài đọc Ex 17.2 -->
+            <div class="passage-section">
+                <div class="passage-title">❷ Quang's Virtual Garden (Ex 17.2)</div>
+                <div class="passage-text">Quang is watering his garden and can't wait to pick the ripe fruit. He ________ most of his spare time looking after the garden. Sounds great, doesn't it? But his garden is a ________ one!
+                In today's world, teenagers rely on technology more than in the past. This can be a problem because using computers too much may have harmful effects _______ both their minds and bodies. They prefer _______ TV and playing computer games to reading books, perhaps because they don't have to think and imagine as much. They don't join clubs or have hobbies and they don't play sports. They sit in front of the computer all the time. They don't get out of the house, even for a walk. They are in a world that doesn't exist.
+                While Quang now knows the names of _______ plants and his English seems to be improving as he chats with his "gaming friends" from all over the world, his parents are getting ________. They want him to get out more. They are even thinking of banning him from using the computer.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Quang đang tưới cây cho khu vườn của mình và không thể chờ đợi để hái những trái chín. Cậu ấy dành phần lớn thời gian rảnh rỗi để chăm sóc khu vườn. Nghe thật tuyệt đúng không? Nhưng khu vườn của cậu ấy lại là một khu vườn ảo!
+                Trong thế giới ngày nay, thanh thiếu niên phụ thuộc vào công nghệ nhiều hơn trong quá khứ. Điều này có thể là một vấn đề lớn vì sử dụng máy tính quá nhiều có thể gây hại cho cả tâm trí và cơ thể của họ. Họ thích xem TV và chơi trò chơi điện tử hơn là đọc sách, có lẽ vì họ không phải tư duy và tưởng tượng nhiều. Họ không tham gia câu lạc bộ, không có sở thích và không chơi thể thao. Họ ngồi trước máy tính suốt ngày. Họ không ra khỏi nhà, thậm chí cả đi dạo. Họ đang ở trong một thế giới không có thật.
+                Mặc dù bây giờ Quang biết tên của nhiều loại cây và tiếng Anh của cậu ấy có vẻ tiến bộ khi tán gẫu với "bạn game" từ khắp nơi trên thế giới, nhưng bố mẹ cậu ấy đang dần lo lắng. Họ muốn cậu ấy ra ngoài nhiều hơn. Họ thậm chí đang nghĩ đến việc cấm cậu ấy sử dụng máy tính.</div>
+            </div>
+
+            <!-- Bài đọc Ex 17.3 -->
+            <div class="passage-section">
+                <div class="passage-title">❸ British Leisure Time (Ex 17.3)</div>
+                <div class="passage-text">The British spend their free time in different ways. People generally use it to relax, but many people also do _______ work, especially for charities.
+                A lot of free time is _____ in the home, where the most popular leisure activity is watching television, the average viewing time being 25 hours a week. People often record programmes so that they can watch them later.
+                Reading is also a favorite way of spending leisure time. The British spend a lot of time reading newspapers and magazines.
+                In the summer, gardening is ______, and in winter it is often replaced by "do-it-yourself", when people spend time improving or repairing their homes. Many people have pets to ______. Taking the dog for a walk is a regular routine.
+                The extra time available at weekends means that some leisure activities, many of them to do with sport, normally take place only then. Traditional spectator sports include football, cricket, horse racing, motor racing and motor cycle racing. Popular forms of _____ are swimming, tennis, ice-skating or roller-skating, cycling, climbing, and hill or country walking.
+                Families often have a "day out" at the weekend, especially in summer, with a visit to a local event such as a festival, fair or show. Young people especially go to clubs and discos, ______ people of all ages go to the theatre, the cinema, art exhibitions and concerts.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Người Anh dành thời gian rảnh rỗi theo nhiều cách khác nhau. Mọi người nói chung sử dụng nó để thư giãn, nhưng nhiều người cũng làm công việc tình nguyện, đặc biệt là cho các quỹ từ thiện.
+                Rất nhiều thời gian rảnh rỗi được dành ở nhà, nơi hoạt động giải trí phổ biến nhất là xem tivi, thời gian xem trung bình là 25 giờ một tuần. Mọi người thường ghi lại các chương trình để có thể xem sau.
+                Đọc sách cũng là một cách thức yêu thích để dành thời gian rảnh. Người Anh dành nhiều thời gian để đọc báo và tạp chí. Vào mùa hè, làm vườn rất phổ biến, và vào mùa đông nó thường được thay thế bằng công việc "tự làm (DIY)", khi mọi người dành thời gian nâng cấp hoặc sửa chữa nhà cửa. Nhiều người nuôi thú cưng để chăm sóc. Dắt chó đi dạo là một thói quen thường xuyên.
+                Thời gian dư dả thêm vào cuối tuần có nghĩa là một số hoạt động giải trí, nhiều hoạt động liên quan đến thể thao, thường chỉ diễn ra lúc đó. Các môn thể thao khán giả truyền thống bao gồm bóng đá, cricket, đua ngựa, đua xe ô tô và đua xe máy. Các hình thức vận động thể chất phổ biến là bơi lội, quần vợt, trượt băng hoặc trượt patin, đạp xe, leo núi và đi bộ trên đồi hoặc ở vùng nông thôn.
+                Các gia đình thường có một ngày đi chơi "day out" vào cuối tuần, đặc biệt là vào mùa hè, bằng việc tham gia một sự kiện địa phương như lễ hội, hội chợ hoặc buổi triển lãm. Giới trẻ đặc biệt hay đến các câu lạc bộ và sàn khiêu vũ vũ trường, trong khi mọi người ở mọi lứa tuổi đi xem kịch, rạp chiếu phim, triển lãm nghệ thuật và các buổi hòa nhạc.</div>
+            </div>
+
+            <!-- Bài đọc Ex 19.1 -->
+            <div class="passage-section">
+                <div class="passage-title">❶ Winter Fun & Skating Safety (Ex 19.1)</div>
+                <div class="passage-text">A favourite winter activity is skating. But before you go skating on a pond or lake, there are a few safety tips you should know. The ice should be at least 6 inches thick. Never skate alone. Never <b>assume</b> the ice is safe, and do not go out onto the ice after an animal or toy. Always be familiar with the area where you want to skate and be sure <b>it</b> is well-lit if you go skating at night. The safest place to go skating is on a skating rink. Some cities have outdoor skating rinks. And most cities have an indoor skating rink you can use for a small fee.
+                When you go skating for the first time, make sure you wear warm socks, a warm hat, and lots of layers of clothing. Most rinks have hot drinks and snacks, but you can also bring your own snacks. Weekends are usually the busiest time of the week to go skating. Weekday nights are usually less crowded. Evening skating can be a lot of fun for the whole family. Most rinks have floodlights. At night, the rink is lit up and bright.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Một hoạt động mùa đông được yêu thích là trượt băng. Nhưng trước khi bạn đi trượt băng trên một cái ao hoặc hồ, có một vài mẹo an toàn bạn nên biết. Băng phải dày ít nhất 6 inch. Không bao giờ được trượt băng một mình. Không bao giờ tự cho là lớp băng an toàn, và không đi ra ngoài băng để đuổi theo một con vật hoặc món đồ chơi. Luôn luôn phải quen thuộc với khu vực nơi bạn muốn trượt và đảm bảo nó được chiếu sáng tốt nếu bạn đi trượt vào ban đêm. Nơi an toàn nhất để trượt là trên một sân trượt băng chuyên dụng. Một số thành phố có sân trượt ngoài trời. Và hầu hết các thành phố lớn đều có sân trượt trong nhà mà bạn có thể sử dụng với một mức phí nhỏ.
+                Khi bạn đi trượt băng lần đầu tiên, hãy đảm bảo bạn đi tất ấm, đội mũ ấm và mặc nhiều lớp quần áo dày. Hầu hết các sân trượt đều có đồ uống nóng và đồ ăn nhẹ, nhưng bạn cũng có thể tự mang theo đồ ăn của mình. Cuối tuần thường là thời gian bận rộn và đông đúc nhất trong tuần để đi trượt băng. Đêm ngày thường thường sẽ ít người hơn. Trượt băng buổi tối có thể mang lại rất nhiều niềm vui cho cả gia đình. Hầu hết các sân trượt đều có đèn pha cường độ cao. Vào ban đêm, sân trượt luôn được thắp sáng rực rỡ.</div>
+                
+                <h4 class="glossary-title">🔑 Từ Vựng Học Thuật Cao Cấp (Ex 19)</h4>
+                <table class="glossary-table">
+                    <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+                    <tr><td>Assume</td><td>v</td><td>Cho rằng, giả định, mặc định</td></tr>
+                    <tr><td>Familiar</td><td>adj</td><td>Quen thuộc, am hiểu</td></tr>
+                    <tr><td>Floodlight</td><td>n</td><td>Đèn pha, đèn chiếu sáng diện rộng</td></tr>
+                    <tr><td>Contact</td><td>n / v</td><td>Sự liên lạc, sự tiếp xúc trực tiếp</td></tr>
+                    <tr><td>Potential</td><td>adj / n</td><td>Tiềm năng, có khả năng xảy ra</td></tr>
+                    <tr><td>Overuse</td><td>n / v</td><td>Sự lạm dụng, dùng quá mức</td></tr>
+                    <tr><td>Engaging</td><td>adj</td><td>Hấp dẫn, lôi cuốn, gắn kết sâu sắc</td></tr>
+                </table>
+            </div>
+
+            <!-- Bài đọc Ex 19.2 -->
+            <div class="passage-section">
+                <div class="passage-title">❷ Social Networking Impact (Ex 19.2)</div>
+                <div class="passage-text">One of the most obvious negative aspects of social networking is losing face-to-face contact with other people. Teens are sitting around with their phone in their hands all day long, <b>tapping</b> messages onto screens instead of communicating with real people. Many teenagers feel more comfortable with virtual friends than with real ones. The majority think that it is easier to chat on the Internet because <b>they</b> lack communication skills.
+                It is also true that parents often have no knowledge about what their kids do with their phones or computers. Crosby says that, "While kids are plugged into social media, only about 40% of parents are involved themselves." And because parents don't know the full picture, they also don't know how to deal with a teenager's potential overuse of social media and might not even be aware that a problem exists. Therefore, social networking can be much more immediately engaging with the teenager's life than parents are, and this fact makes virtual communication feel more "real" than face-to-face communication.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Một trong những khía cạnh tiêu cực rõ ràng nhất của mạng xã hội là mất đi sự tiếp xúc trực tiếp mặt-đối-mặt với người khác. Thanh thiếu niên đang ngồi cả ngày với chiếc điện thoại trên tay, gõ lạch cạch tin nhắn lên màn hình thay vì giao tiếp với những con người bằng xương bằng thịt ngoài đời. Nhiều thanh thiếu niên cảm thấy thoải mái với những người bạn ảo hơn là bạn thật ngoài đời. Đa số nghĩ rằng trò chuyện trên Internet dễ dàng hơn vì họ thiếu hụt các kỹ năng giao tiếp.
+                Một thực tế nữa là cha mẹ thường không có kiến thức hay hay biết về những gì con cái làm với điện thoại hay máy tính. Crosby nói rằng: "Trong khi con trẻ cắm đầu vào mạng xã hội, chỉ có khoảng 40% cha mẹ thực sự tham gia cùng con." Và bởi vì cha mẹ không biết bức tranh toàn cảnh, họ cũng không biết cách giải quyết việc lạm dụng mạng xã hội tiềm ẩn của con và thậm chí có thể không nhận thức được vấn đề đang tồn tại. Do đó, mạng xã hội có thể gắn kết trực tiếp với cuộc sống của thanh thiếu niên nhiều hơn là cha mẹ, và thực tế này khiến việc giao tiếp ảo có cảm giác "thật" hơn giao tiếp ngoài đời.</div>
+            </div>
+
+            <!-- Bài đọc Ex 20 -->
+            <div class="passage-section">
+                <div class="passage-title">📝 Peter's Hobbies Story (Ex 20)</div>
+                <div class="passage-text">My name is Peter. I have two hobbies. Firstly, I love playing volleyball. I want to be a famous volleyball player in the world. Now, I am a member of the school volleyball club. Playing volleyball is a great way to stay healthy and keep fit. I feel so excited when playing volleyball. I spend more than one hour each day playing with my friends or my cousins. Reading books is another favourite activity in my free time. I am interested in reading comics and science books. I often discuss the things I learn from books with my father. It is very helpful.</div>
+                <button class="btn-translate" onclick="toggleTranslation(this)">Mở dịch đoạn này 🌟</button>
+                <div class="translation-box">Tên tôi là Peter. Tôi có hai sở thích. Đầu tiên, tôi yêu thích chơi bóng chuyền. Tôi muốn trở thành một cầu thủ bóng chuyền nổi tiếng trên thế giới. Hiện tại, tôi là thành viên của câu lạc bộ bóng chuyền của trường. Chơi bóng chuyền là một cách tuyệt vời để giữ sức khỏe và vóc dáng cân đối. Tôi cảm thấy rất hào hứng khi chơi bóng chuyền. Tôi dành hơn một giờ mỗi ngày để chơi cùng bạn bè hoặc anh em họ của mình. Đọc sách là một hoạt động yêu thích khác trong thời gian rảnh rỗi. Tôi quan tâm đến việc đọc truyện tranh và sách khoa học. Tôi thường thảo luận những điều mình học được từ sách với bố tôi. Điều đó vô cùng hữu ích.</div>
+            </div>
+
+        </div>
+
+        <!-- BÊN PHẢI: BÀI TẬP TƯƠNG TÁC (EXERCISES) -->
+        <div class="panel-right" id="exercises-panel">
+            
+            <!-- EXERCISE 15 -->
+            <div class="exercise-header">🎯 Exercise 15: Look at the sign/notice. Choose the best answer.</div>
+            
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="sign-placeholder">⚓</div>
+                <div class="question-text">1. What does the sign say?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Dangerous dip</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Slippery road</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Quayside or riverbank ahead</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. Compulsory ahead only</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích của Ms Lê Hằng English:</strong><br>
+                    • Biển báo hình mỏ neo/bờ sông biểu thị "Quayside or riverbank ahead" (Phía trước là bến cảng hoặc bờ sông nguy hiểm).<br>
+                    • Chọn <b>C</b>. Loại A (Hố sâu nguy hiểm), B (Đường trơn trượt), D (Chỉ được đi thẳng bắt buộc) vì sai hoàn toàn về mặt ký hiệu hình học đường bộ.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="sign-placeholder">🪑</div>
+                <div class="question-text">2. What does the notice say?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The front seats are only for children.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Children are not allowed to sit here.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Adults have to sit at the front.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. There is no more seat for adults.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích của Ms Lê Hằng English:</strong><br>
+                    • Ở đây thông báo gốc mang tính chất bảo vệ an toàn cho trẻ (ví dụ ghế trước có túi khí nguy hiểm), tương đương câu <b>B. Children are not allowed to sit here.</b> (Trẻ em không được phép ngồi đây).
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="sign-placeholder">🎫</div>
+                <div class="question-text">3. What does the sign say?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The trip has run out of tickets.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. The secretary can book tickets after Friday.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. This school trip starts on Friday.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. The school trip has sold most of the tickets.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích của Ms Lê Hằng English:</strong><br>
+                    • Thông báo "Hết vé" tương ứng với cụm từ đồng nghĩa <b>"run out of tickets"</b>.<br>
+                    • Do đó đáp án chính xác là <b>A</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="sign-placeholder">🐕</div>
+                <div class="question-text">4. What does the notice say?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Leave pet waste as it is.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Clean up any waste your pet leaves behind.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Cleaning up pet waste is optional.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. Only some pet waste needs to be cleaned.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích của Ms Lê Hằng English:</strong><br>
+                    • Biển báo yêu cầu chủ nuôi dọn dẹp vệ sinh cho thú cưng -> Đồng nghĩa với <b>B. Clean up any waste your pet leaves behind.</b> (Hãy dọn sạch bất kỳ chất thải nào thú cưng của bạn để lại). Loại C (tự nguyện) và A (giữ nguyên) vì trái quy định văn minh công cộng.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="sign-placeholder">🚌</div>
+                <div class="question-text">5. What does the sign say?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. You need to have the correct money when you board the bus.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. You need to keep your ticket ready for checking.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Tickets must be bought before boarding the bus.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. You should not bring too much money on the bus.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích của Ms Lê Hằng English:</strong><br>
+                    • Biển báo nhắc nhở hành khách mua vé trước khi lên xe buýt -> <b>C. Tickets must be bought before boarding the bus.</b>
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 16 - LUYỆN ĐIỀN ĐÁP ÁN BẰNG CLICK INTERACTIVE ELLIPSIS -->
+            <div class="exercise-header">🎯 Exercise 16: Click onto the dots <span style="color:#FFF9E6">"........."</span> to show correct words.</div>
+            
+            <div class="question-card">
+                <div class="question-text">❶ Let's Build a Model!</div>
+                <p style="line-height:1.7;">
+                    Do you like (1) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'making')">...........</span> things with your hands? Join our Model-Making Workshop! 
+                    You don’t need (2) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'any')">...........</span> experience. 
+                    Bring your ideas and (3) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'creativity')">...........</span>. 
+                    (4) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'At')">...........</span> the end, you can take your model home.
+                </p>
+                <div style="margin-top:10px; background:#F9F9F9; padding:8px; border-radius:8px; font-size:0.9rem;">
+                    <strong>🔍 Đáp án & Ngữ pháp:</strong><br>
+                    (1) <b>making</b> (Sau 'like' + V-ing chỉ sở thích cá nhân)<br>
+                    (2) <b>any</b> (Dùng 'any' trong câu phủ định với danh từ số nhiều/không đếm được)<br>
+                    (3) <b>creativity</b> (Cần một danh từ sau sở hữu 'your ideas and...')<br>
+                    (4) <b>At</b> (Cụm cố định: At the end of = Tại thời điểm cuối cùng của cái gì).
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-text">❷ Let's Talk About Leisure Time!</div>
+                <p style="line-height:1.7;">
+                    Leisure time is important (1) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'because')">...........</span> it helps us rest. 
+                    After work, you can go (2) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'for')">...........</span> a walk. 
+                    These activities help your body stay (3) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'healthy')">...........</span>. 
+                    Share your (4) <span class="interactive-ellipsis" onclick="revealEllipsis(this, 'hobbies')">...........</span> with us.
+                </p>
+                <div style="margin-top:10px; background:#F9F9F9; padding:8px; border-radius:8px; font-size:0.9rem;">
+                    <strong>🔍 Đáp án & Ngữ pháp:</strong><br>
+                    (1) <b>because</b> (Bởi vì - chỉ nguyên nhân kết quả)<br>
+                    (2) <b>for</b> (Cụm từ cố định: 'go for a walk' nghĩa là đi dạo bộ)<br>
+                    (3) <b>healthy</b> (Tính từ đứng sau động từ liên kết 'stay' để bổ nghĩa cho chủ ngữ)<br>
+                    (4) <b>hobbies</b> (Danh từ chỉ sở thích cá nhân phù hợp ngữ cảnh).
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 17 -->
+            <div class="exercise-header">🎯 Exercise 17: Multiple Choice Cloze Test</div>
+            
+            <!-- Bài 17.1 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">17.1 - Câu (1): Reading books is one of the _______ hobbies...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Well</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. best</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. better</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. gooder</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cấu trúc so sánh nhất: "one of the + so sánh nhất + N số nhiều". Chọn <b>B. best</b> (tốt nhất). Không tồn tại từ 'gooder'.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">17.1 - Câu (2): I like _______ books because...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Read</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. reads</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. reading</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. to reading</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Sau động từ chỉ sở thích "like", ta dùng động từ thêm đuôi -ing. Chọn <b>C. reading</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">17.1 - Câu (3): Books provide me _______ so much information...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. At</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. in</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. with</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. of</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cấu trúc cấu trúc ngữ pháp cố định: <b>Provide somebody WITH something</b> (Cung cấp cho ai cái gì). Chọn C.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.1 - Câu (4): ...also a way for me _______ in my free time.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. to relax</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. relax</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. relaxing</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. relaxed</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cấu trúc: "a way for somebody + to-V" (Cách thức để ai làm gì). Chọn <b>A. to relax</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">17.1 - Câu (5): ...improve my knowledge and skills _______ I haven't known before.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Where</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. why</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. who</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. that</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Sử dụng đại từ quan hệ <b>that</b> làm đại diện thay thế cho danh từ chỉ vật phía trước (knowledge and skills). Chọn D.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">17.1 - Câu (6): ...learn how to live and behave _______ with others.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Good</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. well</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. goods</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. better</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cần trạng từ <b>well</b> bổ nghĩa cho động từ hành động "behave" (cư xử). Chọn B.
+                </div>
+            </div>
+
+            <!-- Bài 17.2 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.2 - Câu (1): He ________ most of his spare time looking after...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Spends</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. takes</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. does</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. looks</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cấu trúc: "Spend + time + V-ing" (Dành thời gian làm gì). Có từ 'looking' phía sau, do đó chọn <b>A. Spends</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">17.2 - Câu (2): But his garden is a ________ one!</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Real</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. virtual</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. different</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. true</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Dựa theo nội dung vế sau kể về việc chơi máy tính và bạn trực tuyến 'gaming friends' -> Khu vườn ảo. Chọn <b>B. virtual</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">17.2 - Câu (3): ...harmful effects _______ both their minds and bodies.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. At</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. with</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. on</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. about</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cụm danh từ: "have harmful effects ON somebody/something" (Có ảnh hưởng xấu lên ai/cái gì). Chọn <b>C. on</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.2 - Câu (4): They prefer _______ TV and playing computer games...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Watching</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. watch</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. to watching</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. watched</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Cấu trúc song hành với từ 'playing': "prefer V-ing to V-ing" (Thích làm gì hơn làm gì). Chọn <b>A. Watching</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">17.2 - Câu (5): While Quang now knows the names of _______ plants...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Much</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. little</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. many</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. a few</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Từ 'plants' ở dạng số nhiều đếm được nên dùng lượng từ <b>C. many</b>. Loại A, B vì dùng với danh từ không đếm được.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">17.2 - Câu (6): ...his parents are getting ________.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Happy</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. cheerful</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. physical</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. worried</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Bố mẹ muốn cậu ra ngoài chơi và định cấm dùng máy tính chứng tỏ họ rất lo lắng -> Chọn <b>D. worried</b>.
+                </div>
+            </div>
+
+            <!-- Bài 17.3 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.3 - Câu (1): ...but many people also do _______ work, especially for charities.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Voluntary</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. paid</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. willing</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. social</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Công việc cống hiến cho các tổ chức từ thiện (charities) gọi là công việc tình nguyện -> <b>A. Voluntary work</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">17.3 - Câu (2): A lot of free time is _____ in the home...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Played</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. taken</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. spent</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. saved</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Thời gian được tiêu tốn/dành ra ở dạng câu bị động -> Thể bị động của động từ spend là <b>C. spent</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.3 - Câu (3): In the summer, gardening is ______, and in winter...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Popular</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. different</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. standard</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. necessary</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Làm vườn vào mùa hè rất được ưa chuộng, ưa thích rộng rãi -> Chọn tính từ <b>A. Popular</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">17.3 - Câu (4): Many people have pets to ______.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. look after</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. take off</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. turn on</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. get up</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Nuôi thú cưng để chăm sóc, trông nom chúng -> Chọn cụm động từ tương ứng mang ý nghĩa này: <b>A. look after</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">17.3 - Câu (5): Popular forms of _____ are swimming, tennis...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Performance</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. homework</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. assignment</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. exercise</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Đi bơi, chơi tennis chính là những hình thức rèn luyện sức khỏe, thể dục -> Chọn danh từ phù hợp nhất là <b>D. exercise</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">17.3 - Câu (6): ...go to clubs and discos, ______ people of all ages go to...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Or</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. for</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. so</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. while</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Liên từ thể hiện sự tương phản, đối chiếu song song giữa hai vế câu: "Trong khi đó" -> Chọn liên từ <b>D. while</b>.
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 18 -->
+            <div class="exercise-header">🎯 Exercise 18: Look at the text and select the best matching answer.</div>
+            
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">1. What do they like doing in the afternoon?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. They like to go/ going cycling.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. They love playing chess.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">2. What is she fond of doing in her free time?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. She likes reading comic books.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. She is fond of making paper flowers.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">3. Does he fancy skateboarding?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Yes, he does.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. No, he doesn't.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">4. What does your brother enjoy doing?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. He hates listening to pop music.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He enjoys watching cartoons.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">5. Is she crazy about travelling?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Yes, she is.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. No, she isn't.</button>
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 19 -->
+            <div class="exercise-header">🎯 Exercise 19: Reading Comprehension Questions</div>
+            
+            <!-- 19.1 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">19.1 - Q1: What can be the best title for the passage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Winter Fun</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Skating Safety Tips</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Best Skating Rinks</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. How to Knit a Scarf</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> "But before you go skating on a pond or lake, there are a few safety tips you should know." Toàn bộ bài tập trung hướng dẫn an toàn khi trượt băng. Chọn B.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">19.1 - Q2: The word "assume" in line 2 is closest in meaning to __________.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Believe</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. doubt</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. ignore</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. confirm</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> "Never assume the ice is safe" -> Đừng bao giờ mặc định/tin rằng lớp băng luôn an toàn. Đồng nghĩa với <b>A. Believe</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">19.1 - Q3: The word "it" in line 3 refers to _______.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. the area</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. the ice</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. the animal</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. the toy</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> "...be familiar with the area where you want to skate and be sure it is well-lit..." (Quen thuộc với khu vực và đảm bảo khu vực đó đủ ánh sáng). 'it' thay thế cho <b>A. the area</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">19.1 - Q4: Which of the following is NOT true according to the passage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. You should never skate alone on a pond or lake.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Weekends are typically the busiest times for skating rinks.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. It's recommended to wear warm clothing when you go skating for the first time.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. It is always safe to skate on a lake if the ice is thick enough.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> Bài viết ghi "Never assume the ice is safe" (Không bao giờ được tự mãn mặc định là băng an toàn), do đó câu phát biểu D (luôn luôn an toàn nếu băng dày) là SAI so với bài đọc. Chọn D.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">19.1 - Q5: Which of the following can be inferred from the passage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Outdoor skating rinks are always safer than indoor rinks.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. It's possible to skate at night on well-lit rinks.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. All cities have free indoor skating rinks.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. You should never bring your own snacks to a skating rink.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> "At night, the rink is lit up and bright. Evening skating can be a lot of fun..." Suy luận ra ta hoàn toàn có thể trượt băng ban đêm nhờ hệ thống chiếu sáng tốt -> Chọn B.
+                </div>
+            </div>
+
+            <!-- 19.2 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">19.2 - Q1: What is the main idea of the passage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Social media helps teenagers improve their communication skills.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Parents should use social media more often.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Social networking can lead to less face-to-face contact and parental unawareness of its impact on teens.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. Teenagers prefer virtual friends over real friends.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Toàn bộ bài phân tích tác động tiêu cực của mạng xã hội khiến thanh thiếu niên giảm tiếp xúc trực tiếp ngoài đời thực và cha mẹ không hiểu rõ tình trạng của con. Chọn C.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">19.2 - Q2: What does the word "tapping" in the passage mostly mean?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Hitting</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. typing</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. drawing</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. calling</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> "tapping messages onto screens" hành động gõ phím, nhập tin nhắn trên màn hình cảm ứng -> Gần nghĩa nhất với <b>B. typing</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">19.2 - Q3: The word "they" in line 4 refers to _______.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. virtual friends</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. real people</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. many teenagers</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. communication skills</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> "...chat on the Internet because they lack communication skills." (Họ nhắn tin trên mạng vì họ thiếu kỹ năng). 'They' ở đây chính là <b>C. many teenagers</b>.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">19.2 - Q4: According to the passage, which of the following sentences is TRUE?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Most parents are fully aware of their children's online activities.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Teenagers often feel more comfortable talking to virtual friends.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Face-to-face communication is becoming more popular among teenagers.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. Social networking always helps improve family relationships.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Dẫn chứng trong bài:</strong> "Many teenagers feel more comfortable with virtual friends than with real ones." Trùng khớp hoàn toàn với khẳng định phương án B. Chọn B.
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">19.2 - Q5: Which of the following can be inferred from the passage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Virtual communication is never as important as face-to-face communication.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. Social media has no positive aspects for teenagers.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. Teenagers who use social media always have poor communication skills.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. Parents should try to be more involved in their children's online lives.</button>
+                </div>
+                <div class="explanation-box">
+                    <strong>👨‍🏫 Giải thích:</strong> Vì tỉ lệ bố mẹ thực sự tham gia cùng con rất thấp (khoảng 40%) dẫn tới không kiểm soát được rủi ro, bài viết ngầm chỉ ra cha mẹ cần tham gia đồng hành cùng cuộc sống trực tuyến của con nhiều hơn. Chọn D.
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 20 -->
+            <div class="exercise-header">🎯 Exercise 20: Reading Comprehension Q&A Check</div>
+            
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">1. What does Peter like doing?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. He likes playing volleyball and reading books.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He enjoys swimming and drawing.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">2. Who does he want to be?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. A well-known science doctor.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He wants to be a famous volleyball player in the world.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">3. Is playing volleyball a good hobby?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Yes, it is. (Great way to stay healthy and keep fit)</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. No, it is a waste of time.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">4. How long does he spend each day playing volleyball?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. He spends more than one hour each day playing volleyball.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He spends only thirty minutes.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">5. Which kinds of books is he interested in reading?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. History textbooks and novels.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He is interested in reading comics and science books.</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">6. What does he discuss with his father?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. He discusses the things he learns from books with his father.</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. He talks about school tests.</button>
+                </div>
+            </div>
+
+
+            <!-- EXERCISE 21 -->
+            <div class="exercise-header">🎯 Exercise 21: Missing Phrases Selection (Điền cụm từ bị thiếu)</div>
+            
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">21.1 - Câu (1): Leisure activities are very important to people. (1)_____</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Other popular choices include talking with friends</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. such as building a model plane or working with pottery</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. There are a lot of activities they can do in their free time</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. when doing their leisure activities</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">21.1 - Câu (2): In many parts of the world, watching television is the number one leisure activity. (2)_____ , eating out, playing sports...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Other popular choices include talking with friends</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. such as building a model plane</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. There are a lot of activities</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. when doing their leisure activities</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">21.1 - Câu (3): More serious leisure activities include working on a hobby, (3)_____</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Other popular choices</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. such as building a model plane or working with pottery</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. There are a lot of activities</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. when doing their leisure activities</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">21.1 - Câu (4): People usually feel happy and relaxed (4)_____</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. Other popular choices</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. such as building a model plane</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2) Berlin">C. There are a lot of activities</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. when doing their leisure activities</button>
+                </div>
+            </div>
+
+            <!-- 21.2 -->
+            <div class="question-card" data-q-type="abcd" data-correct-idx="3">
+                <div class="question-text">21.2 - Câu (1): A favourite pastime with children and adults alike (1)_____. Children catch crickets and sell them...</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The one in Saigon is located near Tan Son Nhat airport</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. with soldiers and machine guns inside</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. It is not uncommon to see a horse run the wrong way</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. is betting on cricket fights during the rainy season</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="2">
+                <div class="question-text">21.2 - Câu (2): Betting is heavy, with profits going into the national treasury of Southern Viet Nam. (2)_____.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The one in Saigon is located near Tan Son Nhat airport</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. with soldiers and machine guns inside</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. It is not uncommon to see a horse run the wrong way around the track</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. is betting on cricket fights</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="0">
+                <div class="question-text">21.2 - Câu (3): There are few golf courses in Southern Viet Nam. (3)_____.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The one in Saigon is located near Tan Son Nhat airport</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. with soldiers and machine guns inside</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. It is not uncommon to see a horse</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. is betting on cricket fights</button>
+                </div>
+            </div>
+
+            <div class="question-card" data-q-type="abcd" data-correct-idx="1">
+                <div class="question-text">21.2 - Câu (4): It may well be the only golf course in the world fortified by pillbox installations on its perimeter, (4)_____.</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkABCD(this, 0)">A. The one in Saigon</button>
+                    <button class="option-btn" onclick="checkABCD(this, 1)">B. with soldiers and machine guns inside</button>
+                    <button class="option-btn" onclick="checkABCD(this, 2)">C. It is not uncommon to see a horse</button>
+                    <button class="option-btn" onclick="checkABCD(this, 3)">D. is betting on cricket fights</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ACTION FOOTER NỘP BÀI -->
+    <div class="bottom-actions">
+        <button class="btn-submit" onclick="finishExam()">🎉 NỘP BÀI KIỂM TRA</button>
+    </div>
+
+    <!-- BẢNG TỔNG KẾT KẾT QUẢ TỰ ĐỘNG -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <h2>🏆 BẢNG VÀNG THÀNH TÍCH 🏆</h2>
+            <p style="margin-top: 10px; color: #666;">Bài test hệ thống của Ms Lê Hằng English</p>
+            <div class="modal-score" id="score-text">0 / 0</div>
+            <div class="modal-comment" id="comment-text">Cố gắng lên nhé!</div>
+            <button class="btn-close-modal" onclick="closeModal()">LÀM LẠI BÀI TEST TỪ ĐẦU 🔄</button>
+        </div>
+    </div>
+
+
+    <!-- --- JAVASCRIPT LOGIC TƯƠNG TÁC HOÀN CHỈNH --- -->
+    <script>
+        // --- WEB AUDIO API: BỘ SINH ÂM THANH TỰ ĐỘNG KHÔNG DÙNG FILE NGOÀI ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // Âm thanh 'Ding' vui tai khi làm đúng
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                // Âm thanh 'Téo tèo tèo' trầm buồn khi làm sai
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220.00, audioCtx.currentTime); // A3
+                osc.frequency.setValueAtTime(146.83, audioCtx.currentTime + 0.15); // D3
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            }
+        }
+
+        // --- ĐỒNG HỒ ĐẾM NGƯỢC (TIMER LOGIC) ---
+        let timeLeft = 600; // 10 phút tính theo giây
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-control-btn');
+            if (!isTimerRunning) {
+                isTimerRunning = true;
+                btn.innerText = "TẠM DỪNG ⏸";
+                btn.style.background = "#FF4757";
+                btn.style.boxShadow = "0 4px 0 #E03E4D";
+                timerInterval = setInterval(updateTimer, 1000);
+            } else {
+                isTimerRunning = false;
+                btn.innerText = "TIẾP TỤC ▶";
+                btn.style.background = "#00C9A7";
+                btn.style.boxShadow = "0 4px 0 #00A88B";
+                clearInterval(timerInterval);
+            }
+        }
+
+        function updateTimer() {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('clock').innerText = "00:00";
+                alert("Đã hết giờ làm bài. Bạn vẫn có thể tiếp tục làm, nhưng nhớ là trong phòng thi thật, bạn chỉ nên làm một bài như thế này trong 10 phút thôi nha.");
+                return;
+            }
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('clock').innerText = 
+                (mins < 10 ? "0" + mins : mins) + ":" + (secs < 10 ? "0" + secs : secs);
+        }
+
+        // --- ĐÓNG MỞ BẢN DỊCH ĐOẠN VĂN ---
+        function toggleTranslation(button) {
+            const transBox = button.nextElementSibling;
+            if (transBox.style.display === "block") {
+                transBox.style.display = "none";
+                button.innerText = "Mở dịch đoạn này 🌟";
+            } else {
+                transBox.style.display = "block";
+                button.innerText = "Đóng dịch đoạn này ❌";
+            }
+        }
+
+        // --- DẠNG ĐIỀN DẤU CHẤM LỬNG TƯƠNG TÁC (ELLIPSIS) ---
+        function revealEllipsis(element, correctText) {
+            element.innerText = " " + correctText + " ";
+            element.style.background = "#00D26A";
+            element.style.color = "white";
+            element.style.borderBottom = "3px solid #00B359";
+            playSound('correct');
+        }
+
+        // --- DẠNG MULTIPLE CHOICE (ABCD CHỌN ĐÁP ÁN) ---
+        function checkABCD(clickedBtn, choiceIdx) {
+            const card = clickedBtn.closest('.question-card');
+            if (card.hasAttribute('data-answered')) return; // Không cho bấm lại câu đã trả lời xong
+
+            const correctIdx = parseInt(card.getAttribute('data-correct-idx'));
+            const options = card.querySelectorAll('.option-btn');
+            const expBox = card.querySelector('.explanation-box');
+
+            if (choiceIdx === correctIdx) {
+                // Trả lời chính xác
+                clickedBtn.classList.add('correct');
+                playSound('correct');
+                triggerConfettiEffect();
+            } else {
+                // Trả lời sai
+                clickedBtn.classList.add('wrong');
+                // Tự động tìm và hiển thị ngay đáp án đúng theo yêu cầu
+                options[correctIdx].classList.add('correct');
+                playSound('wrong');
+            }
+
+            // Đánh dấu thẻ câu hỏi này đã xử lý xong và hiện giải thích của giáo viên
+            card.setAttribute('data-answered', 'true');
+            if (expBox) expBox.style.display = "block";
+        }
+
+        // --- XÁO TRỘN ĐÁP ÁN NGẪU NHIÊN (SHUFFLE ARRAY ALGORITHM) ---
+        function shuffleAnswers() {
+            const cards = document.querySelectorAll('.question-card[data-q-type="abcd"]');
+            cards.forEach(card => {
+                const grid = card.querySelector('.options-grid');
+                const btns = Array.from(grid.children);
+                const correctIdx = parseInt(card.getAttribute('data-correct-idx'));
+                
+                // Lưu lại nội dung text của phương án đúng để định vị lại sau khi trộn
+                const correctText = btns[correctIdx].innerText;
+
+                // Thuật toán Fisher-Yates xáo trộn mảng phần tử
+                for (let i = btns.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    grid.appendChild(btns[j]);
+                }
+
+                // Cập nhật lại chỉ số index mới của câu đúng sau khi đảo lộn vị trí
+                const newBtns = Array.from(grid.children);
+                newBtns.forEach((btn, newIndex) => {
+                    // Cập nhật lại thuộc tính gọi hàm tương ứng vị trí mới của nó
+                    btn.setAttribute('onclick', `checkABCD(this, ${newIndex})`);
+                    if (btn.innerText === correctText) {
+                        card.setAttribute('data-correct-idx', newIndex);
+                    }
+                });
+            });
+        }
+
+        // Chạy trộn đáp án tự động ngay khi tải xong trang web
+        window.onload = function() {
+            shuffleAnswers();
+        };
+
+        // --- TÍNH NĂNG TỔNG KẾT ĐIỂM SỐ XỊN XÒ KHHI BẤM NỘP BÀI ---
+        function finishExam() {
+            const abcdCards = document.querySelectorAll('.question-card[data-q-type="abcd"]');
+            let totalQuestions = abcdCards.length;
+            let correctCount = 0;
+
+            abcdCards.forEach(card => {
+                const correctBtn = card.querySelector('.option-btn.correct');
+                // Kiểm tra xem nút đúng có đồng thời chứa class click trực tiếp hay không
+                if (correctBtn && correctBtn.parentNode.querySelector('.correct') === correctBtn) {
+                    // Nếu người dùng chọn đúng, nó sẽ có class correct
+                    // Để chắc chắn, ta kiểm tra xem câu này đã được làm chưa và nút đúng có được kích hoạt từ lựa chọn của học sinh không
+                    // Ở đây một mẹo đơn giản: nếu có nút 'wrong' tức là học sinh làm sai câu đó.
+                    if (!card.querySelector('.option-btn.wrong') && card.hasAttribute('data-answered')) {
+                        correctCount++;
+                    }
+                }
+            });
+
+            // Hiển thị kết quả hoành tráng lên Modal Dialog
+            document.getElementById('score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            
+            let comment = "";
+            let percent = (correctCount / totalQuestions) * 100;
+
+            if (percent === 100) {
+                comment = "😇 THIÊN TÀI TIẾNG ANH XUẤT SẮC! Bạn đạt điểm tuyệt đối rồi, Ms Lê Hằng tự hào về bạn! 🎉";
+                triggerConfettiEffect();
+            } else if (percent >= 80) {
+                comment = "🌟 LÀM TỐT LẮM! Kỹ năng đọc hiểu của bạn cực kỳ đáng khen ngợi!";
+            } else if (percent >= 50) {
+                comment = "💪 CỐ LÊN NHÉ! Bạn đã đúng được một nửa số câu rồi, rèn luyện thêm chút nữa nha!";
+            } else {
+                comment = "📚 CẦN CỐ GẮNG HƠN! Đọc kỹ dẫn chứng bài viết bên trái nhé, bạn sẽ làm được mà!";
+            }
+
+            document.getElementById('comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = "none";
+            location.reload(); // Tải lại trang để làm bài kiểm tra mới tinh
+        }
+
+        // --- HIỆU ỨNG PHÁO GIẤY CONFETTI ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let pieces = [];
+        let confettiInterval = null;
+
+        function triggerConfettiEffect() {
+            canvas.style.display = "block";
+            pieces = [];
+            for (let i = 0; i < 100; i++) {
+                pieces.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight - window.innerHeight,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * window.innerHeight,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    tilt: Math.random() * 10 - 5
+                });
+            }
+            if(confettiInterval) clearInterval(confettiInterval);
+            confettiInterval = setInterval(drawConfetti, 20);
+            setTimeout(() => {
+                clearInterval(confettiInterval);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.style.display = "none";
+            }, 3000); // Hiển thị hiệu ứng lộng lẫy trong 3 giây rồi ẩn đi
+        }
+
+        function drawConfetti() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+                
+                p.y += Math.cos(p.d) + 2 + p.r / 2;
+                p.x += Math.sin(p.d);
+                if (p.y > window.innerHeight) {
+                    p.y = -20;
+                    p.x = Math.random() * window.innerWidth;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
